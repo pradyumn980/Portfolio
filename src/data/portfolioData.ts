@@ -126,7 +126,7 @@ export const ACHIEVEMENTS = [
     value: "1",
     target: 1,
     suffix: " Startup",
-    label: "Co-Founded NumberApp",
+    label: "Ex Co-Founder of NumberApp",
     icon: Zap
   },
   {
@@ -331,5 +331,21 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Unread messages count and active typing indicator"
     ]
   },
+
+   {
+  title: "AI CSV to CRM",
+  description: "An AI-powered CSV importer that intelligently understands different CSV formats, maps lead information to standard CRM fields, validates and cleans data, and prepares it for seamless CRM import.",
+  category: "Full Stack & AI",
+  image: "ai-csv",
+  tech: ["React", "TypeScript", "Node.js", "Express", "Gemini"],
+  github: "https://github.com/pradyumn980/AI_CSV",
+  live: "https://ai-csv-tau.vercel.app/",
+  features: [
+    "AI-powered intelligent mapping of CSV columns to standard CRM fields",
+    "Automatic data validation and cleaning before import",
+    "Detection and handling of non-CRM CSV files",
+    "Import preview with mapped fields and data validation results"
+  ]
+}
   
 ];
