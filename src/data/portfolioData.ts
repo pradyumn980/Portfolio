@@ -211,7 +211,7 @@ export const SKILLS_DATA: SkillCategory[] = [
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
-    role: "Co-Founder",
+    role: "Ex Co-Founder",
     company: "NumberApp",
     website: "https://numberapp.in/",
     duration: "02/2025 - Present",
