@@ -349,19 +349,19 @@ export const PROJECTS_DATA: ProjectItem[] = [
 },
 
 {
-  title: "AI CSV to CRM",
-  description: "An AI-powered CSV importer that intelligently understands different CSV formats, maps lead information to standard CRM fields, validates and cleans data, and prepares it for seamless CRM import.",
+  title: "VidQuery AI",
+  description: "AI-powered YouTube video assistant that uses RAG to analyze transcripts and answer questions based on video content.",
   category: "Full Stack & AI",
   image: "ai-csv",
-  tech: ["React", "TypeScript", "Node.js", "Express", "Gemini"],
-  github: "https://github.com/pradyumn980/AI_CSV",
+  tech: ["React", "FastAPI", "LangChain", "ChromaDB", "HuggingFace","RAG"],
+  github: "https://github.com/pradyumn980/YouTube-Transcript-RAG-Assistant",
   live: "https://ai-csv-tau.vercel.app/",
   features: [
-    "AI-powered intelligent mapping of CSV columns to standard CRM fields",
-    "Automatic data validation and cleaning before import",
-    "Detection and handling of non-CRM CSV files",
-    "Import preview with mapped fields and data validation results"
-  ]
+  "AI-powered question answering based on YouTube video transcripts",
+  "Retrieval-Augmented Generation (RAG) for context-aware responses",
+  "Automatic transcript processing, chunking, and semantic search",
+  "Interactive video analysis with real-time AI-generated answers"
+]
 }
   
 ];
