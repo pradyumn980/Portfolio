@@ -355,7 +355,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   image: "ai-csv",
   tech: ["React", "FastAPI", "LangChain", "ChromaDB", "HuggingFace","RAG"],
   github: "https://github.com/pradyumn980/YouTube-Transcript-RAG-Assistant",
-  live: "https://ai-csv-tau.vercel.app/",
+  live: "https://you-tube-transcript-rag-assistant-five.vercel.app/",
   features: [
   "AI-powered question answering based on YouTube video transcripts",
   "Retrieval-Augmented Generation (RAG) for context-aware responses",
