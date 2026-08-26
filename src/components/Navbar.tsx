@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const SECTIONS = [
@@ -11,7 +11,7 @@ const SECTIONS = [
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
-//Navbar
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,15 +19,15 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 25);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     // Scroll spy using Intersection Observer
     const observerOptions = {
       root: null,
-      rootMargin: "-40% 0px -50% 0px", // triggers when section is in the middle of viewport
+      rootMargin: "-35% 0px -45% 0px",
       threshold: 0,
     };
 
@@ -57,7 +57,7 @@ export default function Navbar() {
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      const offset = 80; // offset for floating navbar
+      const offset = 80;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
       const elementPosition = elementRect - bodyRect;
@@ -75,27 +75,30 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? "py-4 bg-[#020617]/70 backdrop-blur-md border-b border-slate-800/80 shadow-lg"
+            ? "py-3.5 bg-[#020617]/80 backdrop-blur-xl border-b border-slate-800/80 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
             : "py-6 bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+          
           {/* Logo / Name */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, "home")}
-            className="flex items-center gap-2 group font-display text-xl font-bold tracking-tight text-white"
+            className="flex items-center gap-2.5 group font-display text-xl font-bold tracking-tight text-white select-none"
           >
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center text-sm text-slate-900 font-extrabold shadow-neon-blue group-hover:scale-105 transition-transform">
-              P
-            </span>
-            <span className="bg-gradient-to-r from-slate-100 to-slate-300 bg-clip-text text-transparent group-hover:text-blue-400 transition-colors">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-500 via-cyan-400 to-purple-500 p-[1.5px] shadow-[0_0_15px_rgba(6,182,212,0.5)] group-hover:scale-105 transition-transform duration-300">
+              <div className="w-full h-full bg-[#020617] rounded-[10px] flex items-center justify-center font-extrabold text-cyan-300 text-sm">
+                P
+              </div>
+            </div>
+            <span className="bg-gradient-to-r from-slate-100 via-slate-200 to-cyan-300 bg-clip-text text-transparent group-hover:text-cyan-400 transition-colors">
               Pradyumn
             </span>
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-1.5 p-1 rounded-2xl bg-slate-900/60 border border-slate-800/60 backdrop-blur-xl shadow-inner">
             {SECTIONS.map((section) => {
               const isActive = activeSection === section.id;
               return (
@@ -103,16 +106,18 @@ export default function Navbar() {
                   key={section.id}
                   href={`#${section.id}`}
                   onClick={(e) => handleNavClick(e, section.id)}
-                  className={`relative font-sans text-sm font-medium transition-colors duration-200 py-1 ${
-                    isActive ? "text-cyan-400" : "text-slate-400 hover:text-slate-200"
+                  className={`relative px-4 py-2 rounded-xl font-mono text-xs font-medium transition-all duration-200 ${
+                    isActive
+                      ? "text-cyan-300 font-semibold"
+                      : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/40"
                   }`}
                 >
                   {section.label}
                   {isActive && (
                     <motion.div
-                      layoutId="activeUnderline"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      layoutId="activeNavBackground"
+                      className="absolute inset-0 bg-cyan-500/10 border border-cyan-500/30 rounded-xl shadow-[0_0_12px_rgba(6,182,212,0.25)]"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
                 </a>
@@ -123,7 +128,7 @@ export default function Navbar() {
           {/* Hamburger Menu Icon */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-1.5 rounded-lg border border-slate-800 bg-slate-900/50 text-slate-300 hover:text-white"
+            className="md:hidden p-2 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-cyan-400 backdrop-blur-md cursor-pointer"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -138,8 +143,8 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-[73px] z-40 md:hidden bg-[#020617]/95 backdrop-blur-lg border-b border-slate-800 py-6 px-6 flex flex-col gap-4 shadow-xl"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-x-0 top-[65px] z-40 md:hidden bg-[#020617]/95 backdrop-blur-2xl border-b border-slate-800 py-6 px-6 flex flex-col gap-2.5 shadow-2xl"
           >
             {SECTIONS.map((section) => {
               const isActive = activeSection === section.id;
@@ -148,13 +153,14 @@ export default function Navbar() {
                   key={section.id}
                   href={`#${section.id}`}
                   onClick={(e) => handleNavClick(e, section.id)}
-                  className={`py-2 px-4 rounded-lg font-sans text-base font-medium transition-all duration-200 ${
+                  className={`py-3 px-4 rounded-xl font-mono text-sm font-medium transition-all duration-200 flex items-center justify-between ${
                     isActive
-                      ? "bg-slate-900 text-cyan-400 border-l-2 border-cyan-400 pl-3"
-                      : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/50"
+                      ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/30"
+                      : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60"
                   }`}
                 >
-                  {section.label}
+                  <span>{section.label}</span>
+                  {isActive && <Sparkles size={14} className="text-cyan-400 animate-pulse" />}
                 </a>
               );
             })}

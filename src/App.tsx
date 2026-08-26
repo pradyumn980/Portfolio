@@ -10,7 +10,7 @@ import Achievements from "./components/Achievements";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
-import ParticlesBg from "./components/ParticlesBg";
+import ThreeBackground from "./components/ThreeBackground";
 import LoadingScreen from "./components/LoadingScreen";
 
 export default function App() {
@@ -19,9 +19,9 @@ export default function App() {
   // Scroll Progress bar logic
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 120,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   return (
@@ -34,23 +34,23 @@ export default function App() {
             key="content"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.6 }}
             className="min-h-screen bg-[#020617] text-textColorPrimary relative overflow-x-hidden"
           >
-            {/* Scroll Indicator */}
+            {/* 3D Global Neon Scroll Progress Indicator */}
             <motion.div
-              className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 origin-left z-50 shadow-neon-cyan"
+              className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 origin-left z-50 shadow-[0_0_12px_rgba(6,182,212,0.8)]"
               style={{ scaleX }}
             />
 
-            {/* Global Reactive Assets */}
+            {/* Global 3D Ambient Assets */}
             <CustomCursor />
-            <ParticlesBg />
+            <ThreeBackground />
 
             {/* Layout Header */}
             <Navbar />
 
-            {/* Sections Wrapper */}
+            {/* 3D Scrolling Sections Wrapper */}
             <main className="relative z-20">
               <Hero />
               <About />

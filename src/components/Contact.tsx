@@ -1,7 +1,8 @@
 import { useState, useRef } from "react";
-import { Mail, Send, Linkedin, Github, Code2, Award, CheckCircle, AlertCircle } from "lucide-react";
+import { Mail, Send, Linkedin, Github, Code2, Award, CheckCircle, AlertCircle, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
 import { PERSONAL_INFO } from "../data/portfolioData";
+import Card3DTilt from "./Card3DTilt";
 
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -46,58 +47,100 @@ export default function Contact() {
   };
 
   const socialLinks = [
-    { name: "LinkedIn", url: PERSONAL_INFO.socials.linkedin, icon: Linkedin, color: "hover:text-blue-400 border-blue-500/20" },
-    { name: "GitHub", url: PERSONAL_INFO.socials.github, icon: Github, color: "hover:text-slate-200 border-slate-700" },
-    { name: "LeetCode", url: PERSONAL_INFO.socials.leetcode, icon: Code2, color: "hover:text-yellow-500 border-yellow-500/20" },
-    { name: "HackerRank", url: PERSONAL_INFO.socials.hackerrank, icon: Award, color: "hover:text-green-500 border-green-500/20" },
+    { name: "LinkedIn", url: PERSONAL_INFO.socials.linkedin, icon: Linkedin, color: "hover:text-cyan-400 hover:border-cyan-500/50" },
+    { name: "GitHub", url: PERSONAL_INFO.socials.github, icon: Github, color: "hover:text-white hover:border-slate-500" },
+    { name: "LeetCode", url: PERSONAL_INFO.socials.leetcode, icon: Code2, color: "hover:text-yellow-400 hover:border-yellow-500/50" },
+    { name: "HackerRank", url: PERSONAL_INFO.socials.hackerrank, icon: Award, color: "hover:text-green-400 hover:border-green-500/50" },
   ];
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-[30%] left-[10%] w-[350px] h-[350px] bg-blue-500/5 rounded-full filter blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-[30%] right-[10%] w-[350px] h-[350px] bg-purple-500/5 rounded-full filter blur-[100px] pointer-events-none" />
+    <section
+      id="contact"
+      className="py-28 relative overflow-hidden perspective-1500"
+    >
+      {/* 3D Background radial glow fields */}
+      <div className="absolute top-[25%] left-[10%] w-[420px] h-[420px] bg-cyan-500/8 rounded-full filter blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-[25%] right-[10%] w-[420px] h-[420px] bg-purple-600/8 rounded-full filter blur-[130px] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-6 relative z-20">
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
         
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold font-display text-white">Get in Touch</h2>
-          <div className="w-12 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto mt-4 rounded-full" />
-          <p className="text-sm text-textColorSecondary mt-4 max-w-xl mx-auto">
-            Have a question, an opportunity, or want to collaborate on a project? Leave a message below.
-          </p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-semibold text-cyan-400 tracking-wider mb-3">
+              <MessageSquare size={12} />
+              Open Communications
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display text-white">
+              Get in Touch
+            </h2>
+            <div className="w-16 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 mx-auto mt-4 rounded-full" />
+            <p className="text-sm sm:text-base text-textColorSecondary mt-4 max-w-xl mx-auto">
+              Have a question, an opportunity, or want to collaborate on a project? Leave a message below.
+            </p>
+          </motion.div>
         </div>
 
         {/* Content Layout Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Left Column: Direct coordinates info */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
-            <div>
-              <h3 className="text-xl font-bold font-display text-white">Let's talk about projects</h3>
-              <p className="text-sm text-textColorSecondary mt-4 leading-relaxed max-w-sm">
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h3 className="text-2xl font-bold font-display text-white">
+                Let's talk about projects
+              </h3>
+              <p className="text-sm sm:text-base text-textColorSecondary mt-4 leading-relaxed max-w-md">
                 I'm currently looking for Software Development Engineer (SDE) opportunities. Let's build something epic together.
               </p>
 
-              {/* Email direct card */}
-              <div className="mt-8 p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-4 hover:border-slate-700 transition-colors w-fit">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
-                  <Mail size={18} />
-                </div>
-                <div>
-                  <p className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Email address</p>
-                  <a href={`mailto:${PERSONAL_INFO.socials.email}`} className="text-sm font-semibold text-slate-200 hover:text-white transition-colors">
-                    {PERSONAL_INFO.socials.email}
-                  </a>
-                </div>
+              {/* Email direct card with 3D Tilt */}
+              <div className="mt-8">
+                <Card3DTilt
+                  maxTilt={12}
+                  scale={1.03}
+                  glowColor="rgba(6, 182, 212, 0.3)"
+                  className="rounded-2xl"
+                >
+                  <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center gap-4 hover:border-cyan-500/50 transition-colors backdrop-blur-xl shadow-lg">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-500 to-cyan-400 text-slate-950 flex items-center justify-center font-bold shadow-[0_0_15px_rgba(6,182,212,0.4)] shrink-0">
+                      <Mail size={20} />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Direct Email</p>
+                      <a
+                        href={`mailto:${PERSONAL_INFO.socials.email}`}
+                        className="text-sm sm:text-base font-semibold text-slate-100 hover:text-cyan-300 transition-colors block"
+                      >
+                        {PERSONAL_INFO.socials.email}
+                      </a>
+                    </div>
+                  </div>
+                </Card3DTilt>
               </div>
-            </div>
+            </motion.div>
 
             {/* Social Grid */}
-            <div className="mt-12 lg:mt-0">
-              <h4 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-4">Connect elsewhere</h4>
-              <div className="grid grid-cols-2 gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <h4 className="text-xs font-mono text-slate-400 uppercase tracking-widest mb-4">
+                Connect Across Platforms
+              </h4>
+              <div className="grid grid-cols-2 gap-3.5">
                 {socialLinks.map((link, idx) => {
                   const Icon = link.icon;
                   return (
@@ -106,116 +149,134 @@ export default function Contact() {
                       href={link.url}
                       target="_blank"
                       rel="noreferrer"
-                      className={`p-3 rounded-xl bg-slate-900/60 border ${link.color} text-slate-400 text-xs font-mono flex items-center gap-2 hover:bg-slate-900 transition-all`}
+                      className={`p-3.5 rounded-xl bg-slate-900/80 border border-slate-800/90 text-slate-300 text-xs font-mono flex items-center gap-2.5 hover:bg-slate-800/90 hover:shadow-neon-cyan/20 ${link.color} transition-all duration-300 backdrop-blur-md`}
                     >
-                      <Icon size={14} />
-                      {link.name}
+                      <Icon size={16} />
+                      <span className="font-medium">{link.name}</span>
                     </a>
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
 
           </div>
 
-          {/* Right Column: Contact form */}
-          <div className="lg:col-span-7">
-            <div className="glass-panel p-8 rounded-2xl border border-slate-800/80">
-              <form ref={formRef} onSubmit={sendEmail} className="space-y-5">
-                
-                {/* Name Input */}
-                <div className="flex flex-col">
-                  <label htmlFor="name" className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    placeholder="Enter your name"
-                    className="px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
-                  />
-                </div>
-
-                {/* Email Input */}
-                <div className="flex flex-col">
-                  <label htmlFor="email" className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    placeholder="Enter your email"
-                    className="px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
-                  />
-                </div>
-
-                {/* Message Input */}
-                <div className="flex flex-col">
-                  <label htmlFor="message" className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">
-                    Your Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={4}
-                    placeholder="Type your message here..."
-                    className="px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"
-                  />
-                </div>
-
-                {/* Submit button */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 text-slate-950 font-bold hover:shadow-neon-cyan active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+          {/* Right Column: 3D Glassmorphic Contact Console */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-7"
+          >
+            <Card3DTilt
+              maxTilt={8}
+              scale={1.01}
+              glowColor="rgba(6, 182, 212, 0.2)"
+              className="rounded-3xl"
+            >
+              <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-slate-800/90 shadow-2xl relative preserve-3d">
+                <form
+                  ref={formRef}
+                  onSubmit={sendEmail}
+                  className="space-y-6"
+                  style={{ transform: "translateZ(15px)" }}
                 >
-                  {loading ? (
-                    <span className="w-5 h-5 rounded-full border-2 border-slate-950 border-t-transparent animate-spin" />
-                  ) : (
-                    <>
-                      <Send size={16} />
-                      Send Message
-                    </>
+                  
+                  {/* Name Input */}
+                  <div className="flex flex-col">
+                    <label htmlFor="name" className="text-xs font-mono text-slate-300 uppercase tracking-wider mb-2 font-medium">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      placeholder="Enter your name"
+                      className="px-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all shadow-inner"
+                    />
+                  </div>
+
+                  {/* Email Input */}
+                  <div className="flex flex-col">
+                    <label htmlFor="email" className="text-xs font-mono text-slate-300 uppercase tracking-wider mb-2 font-medium">
+                      Your Email
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      placeholder="Enter your email address"
+                      className="px-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all shadow-inner"
+                    />
+                  </div>
+
+                  {/* Message Input */}
+                  <div className="flex flex-col">
+                    <label htmlFor="message" className="text-xs font-mono text-slate-300 uppercase tracking-wider mb-2 font-medium">
+                      Your Message
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      rows={4}
+                      placeholder="Write your message or inquiry here..."
+                      className="px-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none shadow-inner"
+                    />
+                  </div>
+
+                  {/* Submit button */}
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-600 text-slate-950 font-bold hover:shadow-[0_0_25px_rgba(6,182,212,0.6)] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 text-sm tracking-wide group"
+                  >
+                    {loading ? (
+                      <span className="w-5 h-5 rounded-full border-2 border-slate-950 border-t-transparent animate-spin" />
+                    ) : (
+                      <>
+                        <span>Send Message</span>
+                        <Send size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                      </>
+                    )}
+                  </button>
+
+                  {/* Status toasts */}
+                  {status === 'success' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm flex items-center gap-2.5 shadow-md"
+                    >
+                      <CheckCircle size={16} />
+                      <span>Message sent successfully! Thank you for reaching out.</span>
+                    </motion.div>
                   )}
-                </button>
 
-                {/* Status toast logs */}
-                {status === 'success' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="p-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-xs flex items-center gap-2"
-                  >
-                    <CheckCircle size={14} />
-                    Message sent successfully! Thank you.
-                  </motion.div>
-                )}
+                  {status === 'error' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs sm:text-sm flex items-center gap-2.5 shadow-md"
+                    >
+                      <AlertCircle size={16} />
+                      <span>Oops! Something went wrong while submitting. Please try again or email directly.</span>
+                    </motion.div>
+                  )}
 
-                {status === 'error' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2"
-                  >
-                    <AlertCircle size={14} />
-                    Oops! Something went wrong. Please try again.
-                  </motion.div>
-                )}
-
-              </form>
-            </div>
-          </div>
+                </form>
+              </div>
+            </Card3DTilt>
+          </motion.div>
 
         </div>
 
