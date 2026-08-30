@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Github, ExternalLink, Code2, Sparkles, Layers } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { PROJECTS_DATA } from "../data/portfolioData";
-import Card3DTilt from "./Card3DTilt";
+
 
 export default function Projects() {
   const [filter, setFilter] = useState<'All' | 'Full Stack' | 'AI & NLP'>('All');
@@ -118,12 +118,7 @@ export default function Projects() {
                 transition={{ duration: 0.5, delay: index * 0.08 }}
                 className="h-full"
               >
-                <Card3DTilt
-                  maxTilt={14}
-                  scale={1.03}
-                  glowColor="rgba(6, 182, 212, 0.3)"
-                  className="h-full rounded-2xl"
-                >
+                <div className="h-full rounded-2xl">
                   <div className="glass-panel rounded-2xl overflow-hidden group border border-slate-800 hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between h-full preserve-3d shadow-xl">
                     
                     {/* Visual Holographic Thumbnail Header */}
@@ -217,7 +212,7 @@ export default function Projects() {
                     </div>
 
                   </div>
-                </Card3DTilt>
+                </div>
               </motion.div>
             ))}
           </AnimatePresence>

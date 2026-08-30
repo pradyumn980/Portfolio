@@ -1,7 +1,7 @@
 import { Calendar, ExternalLink, Briefcase } from "lucide-react";
 import { motion } from "framer-motion";
 import { EXPERIENCE_DATA } from "../data/portfolioData";
-import Card3DTilt from "./Card3DTilt";
+
 
 export default function Experience() {
   return (
@@ -89,12 +89,7 @@ export default function Experience() {
                       isEven ? "md:pl-0 md:pr-10" : "md:pl-10 md:pr-0"
                     }`}
                   >
-                    <Card3DTilt
-                      maxTilt={12}
-                      scale={1.02}
-                      glowColor="rgba(6, 182, 212, 0.25)"
-                      className="rounded-2xl"
-                    >
+                    <div className="rounded-2xl">
                       <div className="glass-panel p-7 rounded-2xl relative overflow-hidden group hover:border-cyan-500/40 transition-all duration-300 preserve-3d">
                         
                         {/* 3D Laser Corner Strip */}
@@ -157,7 +152,7 @@ export default function Experience() {
                         </div>
 
                       </div>
-                    </Card3DTilt>
+                    </div>
                   </motion.div>
 
                 </div>

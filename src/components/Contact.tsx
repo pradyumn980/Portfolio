@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Mail, Send, Linkedin, Github, Code2, Award, CheckCircle, AlertCircle, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
 import { PERSONAL_INFO } from "../data/portfolioData";
-import Card3DTilt from "./Card3DTilt";
+
 
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -106,12 +106,7 @@ export default function Contact() {
 
               {/* Email direct card with 3D Tilt */}
               <div className="mt-8">
-                <Card3DTilt
-                  maxTilt={12}
-                  scale={1.03}
-                  glowColor="rgba(6, 182, 212, 0.3)"
-                  className="rounded-2xl"
-                >
+                <div className="rounded-2xl">
                   <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center gap-4 hover:border-cyan-500/50 transition-colors backdrop-blur-xl shadow-lg">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-500 to-cyan-400 text-slate-950 flex items-center justify-center font-bold shadow-[0_0_15px_rgba(6,182,212,0.4)] shrink-0">
                       <Mail size={20} />
@@ -126,7 +121,7 @@ export default function Contact() {
                       </a>
                     </div>
                   </div>
-                </Card3DTilt>
+                </div>
               </div>
             </motion.div>
 
@@ -169,12 +164,7 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-7"
           >
-            <Card3DTilt
-              maxTilt={8}
-              scale={1.01}
-              glowColor="rgba(6, 182, 212, 0.2)"
-              className="rounded-3xl"
-            >
+            <div className="rounded-3xl">
               <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-slate-800/90 shadow-2xl relative preserve-3d">
                 <form
                   ref={formRef}
@@ -275,7 +265,7 @@ export default function Contact() {
 
                 </form>
               </div>
-            </Card3DTilt>
+            </div>
           </motion.div>
 
         </div>

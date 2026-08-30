@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Code2, Globe, Database, Terminal, FileText, Cpu, Github, Linkedin, Sparkles } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { PERSONAL_INFO } from "../data/portfolioData";
-import Card3DTilt from "./Card3DTilt";
+
 
 export default function Hero() {
   const [typedText, setTypedText] = useState("");
@@ -201,12 +201,7 @@ export default function Hero() {
 
         {/* Right: 3D Holographic Profile Tilt Card & Orbiting Satellites */}
         <div className="lg:col-span-5 flex justify-center order-1 lg:order-2 mt-8 lg:mt-0">
-          <Card3DTilt
-            maxTilt={16}
-            scale={1.04}
-            glowColor="rgba(6, 182, 212, 0.35)"
-            className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full flex items-center justify-center"
-          >
+          <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full flex items-center justify-center">
             {/* Spinning Holographic Gradient Aura Ring */}
             <div
               className="absolute -inset-2 rounded-full bg-gradient-to-tr from-blue-500 via-cyan-400 to-purple-600 opacity-70 filter blur-md animate-spin"
@@ -253,7 +248,7 @@ export default function Hero() {
                 </motion.div>
               );
             })}
-          </Card3DTilt>
+          </div>
         </div>
 
       </motion.div>

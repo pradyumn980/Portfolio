@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Cpu, Sparkles } from "lucide-react";
 import { SKILLS_DATA } from "../data/portfolioData";
-import Card3DTilt from "./Card3DTilt";
+
 
 export default function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -63,12 +63,7 @@ export default function Skills() {
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
               >
-                <Card3DTilt
-                  maxTilt={14}
-                  scale={1.03}
-                  glowColor="rgba(6, 182, 212, 0.25)"
-                  className="h-full rounded-2xl"
-                >
+                <div className="h-full rounded-2xl">
                   <div className="glass-panel p-7 rounded-2xl relative overflow-hidden group hover:border-cyan-500/40 transition-all duration-300 h-full flex flex-col justify-between preserve-3d">
                     
                     {/* Visual Category-Specific Glow Corner */}
@@ -127,7 +122,7 @@ export default function Skills() {
                     </div>
 
                   </div>
-                </Card3DTilt>
+                </div>
               </motion.div>
             );
           })}

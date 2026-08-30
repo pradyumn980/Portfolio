@@ -2,7 +2,7 @@ import { GraduationCap, Sparkles } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { PERSONAL_INFO, STATS_CARDS } from "../data/portfolioData";
-import Card3DTilt from "./Card3DTilt";
+
 
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -55,12 +55,7 @@ export default function About() {
           {/* Left Column: 3D Holographic Identity Card */}
           <motion.div style={{ y: y1 }} className="lg:col-span-5 flex justify-center">
             <div className="w-full max-w-sm">
-              <Card3DTilt
-                maxTilt={15}
-                scale={1.03}
-                glowColor="rgba(6, 182, 212, 0.3)"
-                className="w-full h-96 rounded-3xl"
-              >
+              <div className="relative w-full h-96 rounded-3xl">
                 {/* Glow Aura */}
                 <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-blue-600 via-cyan-400 to-purple-600 opacity-60 blur-lg" />
                 
@@ -105,7 +100,7 @@ export default function About() {
                   </div>
 
                 </div>
-              </Card3DTilt>
+              </div>
             </div>
           </motion.div>
 
@@ -160,12 +155,7 @@ export default function About() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <Card3DTilt
-                maxTilt={12}
-                scale={1.03}
-                glowColor="rgba(6, 182, 212, 0.25)"
-                className="h-full rounded-2xl"
-              >
+              <div className="h-full rounded-2xl">
                 <div className="glass-panel border border-slate-800/80 p-6 rounded-2xl flex flex-col justify-between h-full hover:border-cyan-500/40 group transition-colors">
                   <span className="text-3xl sm:text-4xl font-extrabold font-display bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent group-hover:scale-105 origin-left transition-transform duration-300">
                     {card.value}
@@ -179,7 +169,7 @@ export default function About() {
                     </span>
                   </div>
                 </div>
-              </Card3DTilt>
+              </div>
             </motion.div>
           ))}
         </div>

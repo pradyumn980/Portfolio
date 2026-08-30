@@ -3,7 +3,7 @@ import { motion, useInView } from "framer-motion";
 import confetti from "canvas-confetti";
 import { Trophy, Sparkles } from "lucide-react";
 import { ACHIEVEMENTS } from "../data/portfolioData";
-import Card3DTilt from "./Card3DTilt";
+
 
 export default function Achievements() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -114,13 +114,7 @@ function CounterCard({ achievement, triggerInView, onClick }: CounterCardProps) 
   }, [triggerInView, achievement.target]);
 
   return (
-    <Card3DTilt
-      maxTilt={16}
-      scale={1.04}
-      glowColor="rgba(6, 182, 212, 0.3)"
-      onClick={onClick}
-      className="h-full rounded-2xl"
-    >
+    <div className="h-full rounded-2xl" onClick={onClick}>
       <div className="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/50 hover:shadow-[0_0_25px_rgba(6,182,212,0.3)] flex flex-col items-center text-center cursor-pointer select-none group transition-all duration-300 h-full justify-between preserve-3d">
         
         {/* Floating Icon Pod */}
@@ -155,6 +149,6 @@ function CounterCard({ achievement, triggerInView, onClick }: CounterCardProps) 
         </div>
 
       </div>
-    </Card3DTilt>
+    </div>
   );
 }
