@@ -331,6 +331,21 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Unread messages count and active typing indicator"
     ]
   },
+  {
+  title: "EduGPT — AI Learning Platform",
+  description: "An AI-powered learning platform designed to help students understand concepts, ask questions, and learn through personalized AI-assisted interactions.",
+  category: "AI & NLP",
+  image: "edugpt",
+  tech: ["React", "Node.js", "MongoDB", "Gemini AI"],
+  github: "",
+  live: "",
+  features: [
+    "AI-powered assistance for answering academic and conceptual questions",
+    "Interactive learning experience with personalized AI responses",
+    "Secure user authentication and personalized learning sessions",
+    "Modern and responsive interface designed for students"
+  ]
+}
 
    {
   title: "AI CSV to CRM",
