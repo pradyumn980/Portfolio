@@ -337,15 +337,15 @@ export const PROJECTS_DATA: ProjectItem[] = [
   category: "AI & NLP",
   image: "edugpt",
   tech: ["React", "Node.js", "MongoDB", "Gemini AI"],
-  github: "",
-  live: "",
+  github: "https://github.com/pradyumn980/Teaching-Assistant",
+  live: "https://teaching-assistant-8c3j-eight.vercel.app/",
   features: [
     "AI-powered assistance for answering academic and conceptual questions",
     "Interactive learning experience with personalized AI responses",
     "Secure user authentication and personalized learning sessions",
     "Modern and responsive interface designed for students"
   ]
-}
+},
 
    {
   title: "AI CSV to CRM",
