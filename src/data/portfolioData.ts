@@ -1,4 +1,4 @@
-import { Code2, Globe, Database, Cpu, Wrench, GraduationCap, Award, Briefcase, Zap } from 'lucide-react';
+import { type LucideIcon, Code2, Globe, Database, Cpu, Wrench, GraduationCap, Award, Briefcase, Zap } from 'lucide-react';
 
 export interface Skill {
   name: string;
@@ -7,7 +7,7 @@ export interface Skill {
 
 export interface SkillCategory {
   title: string;
-  icon: any; // Lucide icon
+  icon: LucideIcon; // Lucide icon
   skills: Skill[];
   color: string; // for border/glow accent
 }
@@ -38,7 +38,7 @@ export interface StatItem {
   target: number;
   suffix: string;
   label: string;
-  icon: any;
+  icon: LucideIcon;
 }
 
 export const PERSONAL_INFO = {
